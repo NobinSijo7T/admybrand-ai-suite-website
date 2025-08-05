@@ -36,21 +36,18 @@ const Hero = () => {
         <motion.div
           className={`${styles.innerWidth2} mx-auto flex flex-col relative z-20`}
         >
-          <div className="relative flex flex-col items-center justify-center gap-0">
+          <div className="relative flex flex-col items-center justify-center gap-0 md:pt-32">
             {/* Logo */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="absolute top-0 left-1/2 transform -translate-x-1/2 flex items-center justify-center"
+              className="flex items-center justify-center md:absolute md:top-0 md:left-100 md:transform logo-desktop-position"
               style={{ 
-                top: '-80px',
-                marginBottom: '-80px',
-                marginLeft: '-100px',
-                
-
-                zIndex: 10
-              }}
+                zIndex: 10,
+                '--desktop-top': '-150px',  // Move logo much higher
+                '--desktop-left': '-110px'
+              } as React.CSSProperties}
             >
               <img 
                 src={logo}
@@ -59,12 +56,12 @@ const Hero = () => {
               />
             </motion.div>
             
-                        {/* Subtitle with VariableProximity Animation */}
+            {/* Subtitle with VariableProximity Animation */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-center mb-8 sm:mb-12 md:mb-16"
+              className="text-center mb-8 sm:mb-12 md:mb-16 md:mt-32"
               ref={containerRef}
             >
               <div className="max-w-2xl sm:max-w-3xl md:max-w-4xl lg:max-w-5xl mx-auto px-4">
@@ -85,16 +82,16 @@ const Hero = () => {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center"
+              className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center md:mt-16"
             >
-                          <motion.button
-              onClick={() => setShowPricingOverlay(true)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold text-lg rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
-              Start Free Trial
-            </motion.button>
+              <motion.button
+                onClick={() => setShowPricingOverlay(true)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold text-lg rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
+                Start Free Trial
+              </motion.button>
               <motion.button
                 onClick={() => setShowVideo(true)}
                 whileHover={{ scale: 1.05 }}
