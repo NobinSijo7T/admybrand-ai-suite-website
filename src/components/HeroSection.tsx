@@ -42,15 +42,20 @@ const Hero = () => {
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex items-center justify-center"
-              style={{ marginBottom: '-80px',
-                marginRight : '10px'
-               }}
+              className="absolute top-0 left-1/2 transform -translate-x-1/2 flex items-center justify-center"
+              style={{ 
+                top: '-80px',
+                marginBottom: '-80px',
+                marginLeft: '-100px',
+                
+
+                zIndex: 10
+              }}
             >
               <img 
                 src={logo}
                 alt="AdMyBrand Logo"
-                className="w-[240px] sm:w-[300px] md:w-[380px] lg:w-[450px] h-auto object-contain"
+                className="w-[180px] sm:w-[240px] md:w-[300px] lg:w-[380px] xl:w-[450px] h-auto object-contain"
               />
             </motion.div>
             
@@ -147,7 +152,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto"
             onClick={() => setShowPricingOverlay(false)}
           >
             <motion.div
@@ -155,37 +160,37 @@ const Hero = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.8, opacity: 0, y: 50 }}
               transition={{ duration: 0.3 }}
-              className="relative w-full max-w-4xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl backdrop-blur-sm overflow-hidden"
+              className="relative w-full max-w-4xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl backdrop-blur-sm overflow-y-auto max-h-[90vh] my-4"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setShowPricingOverlay(false)}
-                className="absolute top-4 right-4 text-white hover:text-gray-300 text-2xl font-bold z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300"
+                className="absolute top-2 right-2 sm:top-4 sm:right-4 text-white hover:text-gray-300 text-xl sm:text-2xl font-bold z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300"
               >
                 ✕
               </button>
 
               {/* Header */}
-              <div className="p-8 border-b border-white/10">
-                <h2 className="font-eudoxus font-bold text-3xl text-white mb-2">Choose Your Plan</h2>
-                <p className="font-jakarta text-white/70">Select the perfect plan for your business needs</p>
+              <div className="p-4 sm:p-8 border-b border-white/10">
+                <h2 className="font-eudoxus font-bold text-2xl sm:text-3xl text-white mb-2">Choose Your Plan</h2>
+                <p className="font-jakarta text-white/70 text-sm sm:text-base">Select the perfect plan for your business needs</p>
               </div>
 
               {/* Plans Grid */}
-              <div className="p-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-4 sm:p-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                   {/* Starter Plan */}
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="bg-white/5 border border-white/10 rounded-xl p-6 hover:border-white/20 transition-all duration-300"
+                    className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:border-white/20 transition-all duration-300"
                   >
-                    <div className="text-center mb-6">
-                      <h3 className="font-eudoxus font-bold text-xl text-white mb-2">Starter</h3>
-                      <div className="text-3xl font-bold text-white mb-2">$29<span className="text-lg text-white/70">/month</span></div>
-                      <p className="text-white/70 text-sm">Perfect for small businesses</p>
+                    <div className="text-center mb-4 sm:mb-6">
+                      <h3 className="font-eudoxus font-bold text-lg sm:text-xl text-white mb-2">Starter</h3>
+                      <div className="text-2xl sm:text-3xl font-bold text-white mb-2">$29<span className="text-base sm:text-lg text-white/70">/month</span></div>
+                      <p className="text-white/70 text-xs sm:text-sm">Perfect for small businesses</p>
                     </div>
-                    <ul className="space-y-3 mb-6">
+                    <ul className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 text-sm sm:text-base">
                       <li className="flex items-center text-white/80">
                         <span className="text-green-400 mr-2">✓</span>
                         Up to 1,000 contacts
@@ -202,7 +207,7 @@ const Hero = () => {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-full py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300"
+                      className="w-full py-2 sm:py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold text-sm sm:text-base rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300"
                     >
                       Start Free Trial
                     </motion.button>
@@ -211,17 +216,17 @@ const Hero = () => {
                   {/* Professional Plan */}
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="bg-gradient-to-br from-violet-500/20 to-purple-600/20 border border-violet-500/30 rounded-xl p-6 relative"
+                    className="bg-gradient-to-br from-violet-500/20 to-purple-600/20 border border-violet-500/30 rounded-xl p-4 sm:p-6 relative"
                   >
-                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-violet-500 to-purple-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-violet-500 to-purple-600 text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-semibold">
                       Most Popular
                     </div>
-                    <div className="text-center mb-6">
-                      <h3 className="font-eudoxus font-bold text-xl text-white mb-2">Professional</h3>
-                      <div className="text-3xl font-bold text-white mb-2">$99<span className="text-lg text-white/70">/month</span></div>
-                      <p className="text-white/70 text-sm">For growing businesses</p>
+                    <div className="text-center mb-4 sm:mb-6">
+                      <h3 className="font-eudoxus font-bold text-lg sm:text-xl text-white mb-2">Professional</h3>
+                      <div className="text-2xl sm:text-3xl font-bold text-white mb-2">$99<span className="text-base sm:text-lg text-white/70">/month</span></div>
+                      <p className="text-white/70 text-xs sm:text-sm">For growing businesses</p>
                     </div>
-                    <ul className="space-y-3 mb-6">
+                    <ul className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 text-sm sm:text-base">
                       <li className="flex items-center text-white/80">
                         <span className="text-green-400 mr-2">✓</span>
                         Up to 10,000 contacts
@@ -242,7 +247,7 @@ const Hero = () => {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-full py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300"
+                      className="w-full py-2 sm:py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold text-sm sm:text-base rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300"
                     >
                       Start Free Trial
                     </motion.button>
@@ -251,14 +256,14 @@ const Hero = () => {
                   {/* Enterprise Plan */}
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className="bg-white/5 border border-white/10 rounded-xl p-6 hover:border-white/20 transition-all duration-300"
+                    className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 hover:border-white/20 transition-all duration-300"
                   >
-                    <div className="text-center mb-6">
-                      <h3 className="font-eudoxus font-bold text-xl text-white mb-2">Enterprise</h3>
-                      <div className="text-3xl font-bold text-white mb-2">$299<span className="text-lg text-white/70">/month</span></div>
-                      <p className="text-white/70 text-sm">For large organizations</p>
+                    <div className="text-center mb-4 sm:mb-6">
+                      <h3 className="font-eudoxus font-bold text-lg sm:text-xl text-white mb-2">Enterprise</h3>
+                      <div className="text-2xl sm:text-3xl font-bold text-white mb-2">$299<span className="text-base sm:text-lg text-white/70">/month</span></div>
+                      <p className="text-white/70 text-xs sm:text-sm">For large organizations</p>
                     </div>
-                    <ul className="space-y-3 mb-6">
+                    <ul className="space-y-2 sm:space-y-3 mb-4 sm:mb-6 text-sm sm:text-base">
                       <li className="flex items-center text-white/80">
                         <span className="text-green-400 mr-2">✓</span>
                         Unlimited contacts
@@ -279,7 +284,7 @@ const Hero = () => {
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="w-full py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300"
+                      className="w-full py-2 sm:py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-eudoxus font-semibold text-sm sm:text-base rounded-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300"
                     >
                       Contact Sales
                     </motion.button>
@@ -287,13 +292,13 @@ const Hero = () => {
                 </div>
 
                 {/* Bottom CTA */}
-                <div className="text-center mt-8 pt-6 border-t border-white/10">
-                  <p className="text-white/70 mb-4">All plans include a 14-day free trial. No credit card required.</p>
+                <div className="text-center mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-white/10">
+                  <p className="text-white/70 mb-4 text-sm sm:text-base">All plans include a 14-day free trial. No credit card required.</p>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setShowPricingOverlay(false)}
-                    className="px-8 py-3 border-2 border-white/30 text-white font-eudoxus font-semibold rounded-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300"
+                    className="px-6 sm:px-8 py-2 sm:py-3 border-2 border-white/30 text-white font-eudoxus font-semibold text-sm sm:text-base rounded-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300"
                   >
                     Close
                   </motion.button>
